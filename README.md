@@ -1,5 +1,5 @@
 # adzercms/opotopo
 
-Catalogs of the site go to OPOTOPO as seller listings through the Seller API
+Publishes the catalogs of the site as listings on OPOTOPO and updates them
 
 Read-only package repository: changes go to the monorepository https://github.com/adzercms/adzercms.
