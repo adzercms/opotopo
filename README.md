@@ -1,6 +1,6 @@
 # adzercms/opotopo
 
-Publishes the catalogs of the site as listings on OPOTOPO and updates them
+Sells products of the site on OPOTOPO: creates listings, updates prices and quantities, receives orders
 
 Read-only package repository: changes go to the monorepository https://github.com/adzercms/adzercms.
 
