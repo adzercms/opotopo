@@ -7,7 +7,7 @@
 <div class="modal-body">
     {% if refusal %}{{ refusals.reason(refusal) }}{% endif %}
     {% if form is defined %}
-    <form hx-post="{{ path('admin_opotopo_dispatch', {id: fulfillment.id}) }}" hx-target="#record">
+    <form hx-post="{{ path('admin_opotopo_order_dispatch', {id: fulfillment.id}) }}" hx-target="#record">
         {{ csrf_field() }}
         {% if fulfillment.isCarried %}
             {% set package = constant(own ~ 'PACKAGE') %}

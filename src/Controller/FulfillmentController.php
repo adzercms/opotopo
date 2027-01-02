@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace AdzerCMS\Opotopo\Controller;
 
 use AdzerCMS\Contracts\Refusal;
-use AdzerCMS\Contracts\Ui\AdminEntry;
 use AdzerCMS\Core\Account\Role;
 use AdzerCMS\Core\Ui\Back;
 use AdzerCMS\Core\Ui\Entries;
@@ -40,7 +39,7 @@ final class FulfillmentController extends AbstractController
     {
     }
 
-    #[Route('/dispatch', name: 'admin_opotopo_dispatch', methods: ['GET', 'POST'])]
+    #[Route('/dispatch', name: 'admin_opotopo_order_dispatch', methods: ['GET', 'POST'])]
     public function dispatch(Fulfillment $fulfillment, Request $request): Response
     {
         $current = $this->fulfillments->read($fulfillment);
@@ -73,7 +72,7 @@ final class FulfillmentController extends AbstractController
         ]);
     }
 
-    #[Route('/hand-over', name: 'admin_opotopo_hand_over', methods: ['GET', 'POST'])]
+    #[Route('/hand-over', name: 'admin_opotopo_order_hand_over', methods: ['GET', 'POST'])]
     public function handOver(Fulfillment $fulfillment, Request $request): Response
     {
         $refusal = null;
@@ -88,7 +87,7 @@ final class FulfillmentController extends AbstractController
         return $this->render('@Opotopo/_hand_over.html.twig', ['fulfillment' => $fulfillment, 'refusal' => $refusal]);
     }
 
-    #[Route('/cancel', name: 'admin_opotopo_cancel', methods: ['GET', 'POST'])]
+    #[Route('/cancel', name: 'admin_opotopo_order_cancel', methods: ['GET', 'POST'])]
     public function cancel(Fulfillment $fulfillment, Request $request): Response
     {
         $reason = trim($request->request->getString(self::REASON));
@@ -103,7 +102,7 @@ final class FulfillmentController extends AbstractController
         return $this->render('@Opotopo/_cancel.html.twig', ['fulfillment' => $fulfillment, 'reason' => $reason, 'refusal' => $refusal]);
     }
 
-    #[Route('/documents/{type}', name: 'admin_opotopo_document', methods: ['GET'])]
+    #[Route('/documents/{type}', name: 'admin_opotopo_order_document', methods: ['GET'])]
     public function document(Fulfillment $fulfillment, string $type, Request $request, TranslatorInterface $translator, Entries $entries): Response
     {
         $shipment = $fulfillment->getShipmentId();
@@ -115,7 +114,7 @@ final class FulfillmentController extends AbstractController
         if ($file instanceof Refusal) {
             $this->addFlash('error', $file->reason);
 
-            return $this->redirect(Back::local($request->query->getString(Back::FIELD)) ?? (string) $entries->url(AdminEntry::Dashboard));
+            return $this->redirect(Back::local($request->query->getString(Back::FIELD)) ?? $entries->panel());
         }
 
         return PdfDocuments::response($file, strtr(trim($translator->trans('opotopo.fulfillment.document', ['type' => $type]).' '.$fulfillment->getTracking()), '/\\', '--').'.pdf');

@@ -4,7 +4,7 @@
 
 <div class="modal-body">
     {% if refusal %}{{ refusals.reason(refusal) }}{% endif %}
-    <form hx-post="{{ path('admin_opotopo_hand_over', {id: fulfillment.id}) }}" hx-target="#record">
+    <form hx-post="{{ path('admin_opotopo_order_hand_over', {id: fulfillment.id}) }}" hx-target="#record">
         {{ csrf_field() }}
         <div class="fields">
             <label>{{ 'opotopo.hand_over.code'|trans }}
